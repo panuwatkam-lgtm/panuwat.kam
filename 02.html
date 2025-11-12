@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เว็บไซต์สร้างเว็บ</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt for Thai support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f0f2f5;
+        }
+        .text-primary-blue {
+            color: #0075ff;
+        }
+        .bg-primary-blue {
+            background-color: #0075ff;
+        }
+        .bg-footer-blue {
+            background-color: #e0efff;
+        }
+        .nav-link {
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        /* Mobile menu button animation */
+        .hamburger-icon {
+            cursor: pointer;
+            z-index: 50;
+        }
+        .bar {
+            width: 25px;
+            height: 3px;
+            background-color: #fff;
+            margin: 5px 0;
+            transition: 0.4s;
+        }
+        .change .bar1 {
+            transform: translate(0, 8px) rotate(-45deg);
+        }
+        .change .bar2 {
+            opacity: 0;
+        }
+        .change .bar3 {
+            transform: translate(0, -8px) rotate(45deg);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Header -->
+    <header class="bg-primary-blue text-white p-4 md:p-6 shadow-lg rounded-b-xl">
+        <div class="container mx-auto flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14h-2v-4h-2V8h4v8zm-2-6h2V8h-2v2z"/>
+                </svg>
+                <span class="text-xl md:text-2xl font-bold">บทเรียนออนไลน์ การสร้างเว็บเบื้องต้น</span>
+            </div>
+
+            <!-- Navigation Menu (Desktop) -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="nav-link text-white font-medium">หน้าแรก</a>
+                <a href="#" class="nav-link text-white font-medium">คำอธิบายรายวิชา</a>
+                <a href="#" class="nav-link text-white font-medium">ใบความรู้</a>
+                <a href="#" class="nav-link text-white font-medium">ใบกิจกรรม</a>
+                <a href="#" class="nav-link text-white font-medium">แบบทดสอบ</a>
+                <a href="#" class="nav-link text-white font-medium">สื่อวิดีทัศน์</a>
+                <a href="#" class="nav-link text-white font-medium">ผู้จัดทำ</a>
+            </nav>
+
+            <!-- Mobile Menu Button (Hamburger) -->
+            <div class="md:hidden">
+                <div class="hamburger-icon" onclick="toggleMenu(this)">
+                    <div class="bar bar1"></div>
+                    <div class="bar bar2"></div>
+                    <div class="bar bar3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <nav id="mobile-menu" class="hidden md:hidden mt-4 p-4 rounded-b-lg bg-primary-blue">
+            <a href="#" class="block text-white font-medium py-2">หน้าแรก</a>
+            <a href="#" class="block text-white font-medium py-2">คำอธิบายรายวิชา</a>
+            <a href="#" class="block text-white font-medium py-2">ใบความรู้</a>
+            <a href="#" class="block text-white font-medium py-2">ใบกิจกรรม</a>
+            <a href="#" class="block text-white font-medium py-2">แบบทดสอบ</a>
+            <a href="#" class="block text-white font-medium py-2">สื่อวิดีทัศน์</a>
+            <a href="#" class="block text-white font-medium py-2">ผู้จัดทำ</a>
+        </nav>
+    </header>
+
+    <!-- Banner Section -->
+    <section class="bg-white p-8 md:p-12 mt-8 mx-4 md:mx-auto max-w-7xl rounded-xl shadow-lg flex flex-col md:flex-row items-center justify-center space-y-6 md:space-y-0 md:space-x-12">
+        <!-- Text Content -->
+        <div class="text-center md:text-left">
+            <h1 class="text-3xl md:text-5xl font-bold text-gray-800 leading-tight">
+                <span class="text-primary-blue">ยินดีต้อนรับ</span> สู่บทเรียนออนไลน์
+            </h1>
+            <p class="mt-4 text-lg md:text-xl text-gray-600">
+                เรียนรู้และพัฒนาทักษะการสร้างเว็บไซต์ไปกับเรา
+            </p>
+        </div>
+        <!-- Technology Icon/Graphic -->
+        <div class="w-48 h-48 md:w-64 md:h-64 flex-shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#0075ff" class="w-full h-full animate-bounce-slow">
+                <path d="M18.364 5.636A9 9 0 1 0 5.636 18.364 9 9 0 0 0 18.364 5.636zM13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
+                <path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM10.75 11.25a.75.75 0 0 1 1.5 0v3.5a.75.75 0 0 1-1.5 0v-3.5z" clip-rule="evenodd"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Knowledge Cards Section -->
+    <main class="container mx-auto px-4 py-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-8">ใบความรู้</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- Card 1 -->
+            <a href="#" class="card bg-white p-6 md:p-8 rounded-xl shadow-md hover:shadow-xl text-center flex flex-col items-center">
+                <div class="text-5xl text-primary-blue mb-4">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-2">บทที่ 1 ข้อมูลเบื้องต้นเกี่ยวกับการสร้างเว็บไซต์</h3>
+                <p class="text-gray-600 mb-4">ทำความเข้าใจองค์ประกอบพื้นฐานและหลักการทำงานของเว็บไซต์</p>
+                <div class="mt-auto">
+                    <button class="bg-primary-blue text-white font-medium py-2 px-6 rounded-full hover:bg-blue-700 transition duration-300">เข้าสู่บทเรียน</button>
+                </div>
+            </a>
+
+            <!-- Card 2 -->
+            <a href="#" class="card bg-white p-6 md:p-8 rounded-xl shadow-md hover:shadow-xl text-center flex flex-col items-center">
+                <div class="text-5xl text-primary-blue mb-4">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-2">บทที่ 2 การเขียนโปรแกรมเบื้องต้นด้วย Python</h3>
+                <p class="text-gray-600 mb-4">เรียนรู้ภาษา Python ตั้งแต่พื้นฐานจนสามารถเขียนโปรแกรมง่ายๆ ได้</p>
+                <div class="mt-auto">
+                    <button class="bg-primary-blue text-white font-medium py-2 px-6 rounded-full hover:bg-blue-700 transition duration-300">เข้าสู่บทเรียน</button>
+                </div>
+            </a>
+
+            <!-- Card 3 -->
+            <a href="#" class="card bg-white p-6 md:p-8 rounded-xl shadow-md hover:shadow-xl text-center flex flex-col items-center">
+                <div class="text-5xl text-primary-blue mb-4">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-2">บทที่ 3 พัฒนาเว็บไซต์ด้วย HTML และ CSS</h3>
+                <p class="text-gray-600 mb-4">สร้างเว็บไซต์แรกของคุณด้วยโค้ด HTML และตกแต่งด้วย CSS</p>
+                <div class="mt-auto">
+                    <button class="bg-primary-blue text-white font-medium py-2 px-6 rounded-full hover:bg-blue-700 transition duration-300">เข้าสู่บทเรียน</button>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-footer-blue text-gray-700 p-8 md:p-12 mt-8 rounded-t-xl">
+        <div class="container mx-auto text-center">
+            <p>ติดต่อ: <a href="mailto:info@onlinecourse.com" class="text-primary-blue hover:underline">info@onlinecourse.com</a></p>
+            <p class="mt-2 text-sm">&copy; Copyright 2025. สงวนลิขสิทธิ์ทั้งหมด.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu Toggle -->
+    <script>
+        function toggleMenu(icon) {
+            icon.classList.toggle("change");
+            const mobileMenu = document.getElementById("mobile-menu");
+            mobileMenu.classList.toggle("hidden");
+        }
+    </script>
+
+</body>
+</html>
